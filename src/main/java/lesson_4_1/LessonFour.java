@@ -43,6 +43,5 @@ public class LessonFour {
 
         bowl.addFood(5);
         bowl.printInfo();
-
     }
 }
