@@ -10,22 +10,22 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class RegistrationInputTest extends BaseTest{
+public class RegistrationInputTest extends BaseTest {
     private static final String TEST_PHONE = "297777777";
 
     @Test
     @DisplayName("Форма «Услуги связи»: заполнение номера и клик по кнопке «Продолжить»")
     void testServicesFormFillAndSubmit() {
         List<WebElement> tabs = driver.findElements(mainPage.servicesTab);
-        if (!tabs.isEmpty() && tabs.get(0).isDisplayed()) {
-            tabs.get(0).click();
+        if (!tabs.isEmpty() && tabs.getFirst().isDisplayed()) {
+            tabs.getFirst().click();
         }
 
         WebElement phoneField = wait.until(ExpectedConditions.visibilityOfElementLocated(mainPage.phoneInput));
         phoneField.clear();
         phoneField.sendKeys(TEST_PHONE);
 
-        String actualPhoneValue = phoneField.getAttribute("value").replaceAll("\\D", "");
+        String actualPhoneValue = phoneField.getDomProperty("value").replaceAll("\\D", "");
         assertEquals(TEST_PHONE, actualPhoneValue, "Введённый номер телефона не совпадает с ожидаемым");
 
         WebElement sumField = driver.findElement(mainPage.sumInput);
@@ -38,5 +38,6 @@ public class RegistrationInputTest extends BaseTest{
 
         wait.until(ExpectedConditions.elementToBeClickable(mainPage.submitButton));
         submitBtn.click();
+        assertTrue(mainPage.isPaymentFormFrameVisible(), "Форма оплаты не открылась");
     }
 }
